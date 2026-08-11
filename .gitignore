@@ -1,0 +1,19 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.kotlin/
+
+# 测试产物
+_test_error.txt
+_out.txt
+_err.txt
+
+# 系统文件
+Thumbs.db
+.DS_Store
