@@ -1,4 +1,5 @@
-# VPK 合并工具（VPK Tool）软件内容全部由deepseek构建使用了GCFSpace的文件
+# VPK 合并工具（VPK Tool）
+软件内容全部由deepseek构建使用了GCFSpace的文件
 
 > Valve VPK 封包 / 解包 / 预览编辑工具 —— 基于小米官方开源组件库 **Miuix**（Kotlin + Compose Multiplatform）构建的正宗 MIUI 风格桌面应用。
 
