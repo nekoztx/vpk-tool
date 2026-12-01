@@ -3,7 +3,7 @@
 
 > Valve VPK 封包 / 解包 / 预览编辑工具 —— 基于小米官方开源组件库 **Miuix**（Kotlin + Compose Multiplatform）构建的正宗 MIUI 风格桌面应用。
 
-![Version](https://img.shields.io/badge/version-5.5.0-blue)
+![Version](https://img.shields.io/badge/version-5.6.0-blue)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.4.10-7F52FF)
 ![Compose](https://img.shields.io/badge/Compose_Multiplatform-1.11.1-4285F4)
 ![Miuix](https://img.shields.io/badge/Miuix-0.9.3-3482FF)
@@ -11,11 +11,11 @@
 
 ## 功能特性
 
-- **📦 封包**：把一个文件夹递归打包为单个 VPK（版本 1，Valve 标准目录树排序），兼容 GCFScape 与所有主流工具
-- **📂 解包浏览**：打开 .vpk 后自动解压到缓存目录，文件夹导航浏览（像资源管理器），支持 VPK 版本 1 / 2，多分卷（`_dir.vpk` + `_NNN.vpk`）自动关联
-- **✏️ 预览编辑**：双击文本文件在独立窗口预览编辑，**自动识别编码（UTF-8 / GBK / Latin1），中文不乱码**，保存保持原编码写回（游戏不会读乱码）；二进制文件（图片等）用系统默认程序打开
-- **🔄 同步写回**：缓存中编辑过的文件一键写回 VPK（自动比对差异，只写回真正修改的文件，重建时保持其余文件无损）
-- **🎨 正宗 MIUI 界面**：使用小米官方开源组件库 Miuix，圆角卡片、分组设置行、蓝色主色调、原生动画与字体渲染
+- **📦 封包**：将文件夹异步扫描预览并递归打包为标准 VPK（版本 1，Valve 标准目录树排序）；支持过滤 `Thumbs.db` / `.DS_Store` / `.git`、可选 `UTF-8` / `GBK` 路径编码、点文件（如 `.gitignore`）与封包后自动预览
+- **📂 解包与浏览**：支持拖入或打开 `.vpk` / 多分卷 `_dir.vpk`，自动解压至缓存目录并识别中文路径（`UTF-8` / `GBK`）；提供面包屑导航、全包搜索、类型过滤（全部/文本/音频/图片/模型材质/已修改）、按名称/大小/类型排序及文件夹整目录提取
+- **✏️ 预览与编辑**：双击文本文件在独立编辑器中预览编辑（支持等宽字体、字号调节、`Ctrl+F` 查找高亮、手动切换编码与 `UTF-8 BOM` 保留、`Ctrl+S` 保存与未保存退出确认）；双击图片（PNG/JPG/BMP/GIF/WebP）内置缩放预览；其余二进制文件用系统默认程序打开
+- **🔄 同步写回与包编辑**：支持缓存差异自动比对与角标提示、包内新增/替换/移除文件、全包 `CRC32` 完整性校验、写回原文件或「另存为新 VPK」
+- **🎨 正宗 Miuix 桌面界面**：采用小米开源组件库 Miuix（`ThemeController` 支持跟随系统 / 浅色 / 深色模式切换、原生矢量图标与 `OverlayDialog`、`Snackbar` 提示、最近打开历史与配置持久化）
 
 ## 截图
 
@@ -48,23 +48,24 @@ gradle packageExe           # 生成 exe 安装程序（自动下载 WiX，build
 ## 使用
 
 - **免安装**：`build/compose/binaries/main/app/VPK合并工具/` 整个目录复制到任意位置，双击 `VPK合并工具.exe`
-- **安装**：运行 `packageExe` 生成的 `VPK合并工具-5.5.0.exe`
-- 打开 .vpk 后自动解压到缓存：`%LOCALAPPDATA%\VPKTool\cache\`
-- 树形浏览 + 文件夹导航；双击文本文件预览编辑；双击二进制文件用系统程序打开
-- 缓存里改过的文件，点「同步修改回 VPK」一键写回
+- **安装**：运行 `packageExe` 生成的 `VPK合并工具-5.6.0.exe`
+- 支持直接将 `.vpk` 文件或待封包文件夹拖入窗口；打开 `.vpk` 后自动解压到缓存：`%LOCALAPPDATA%\VPKTool\cache\`
+- 面包屑与树形导航 + 搜索筛选；双击文本/图片即可内置预览编辑，双击二进制文件用系统程序打开
+- 缓存修改或新增文件会自动标出，点「同步修改回 VPK」即可写回或「另存为 VPK」
 
 ## 项目结构
 
 ```
 src/main/kotlin/vpktool/
-├── Main.kt            # 程序入口（窗口）
-├── App.kt             # Miuix 主题 + 主界面 + 导航 + 对话框
-├── State.kt           # 应用状态（Compose 状态驱动）
-├── Components.kt      # 共用组件（图标块/设置行/小节标题/确认对话框）
-├── ExtractPage.kt     # 解包页（文件操作/树形浏览/同步写回）
-├── PackPage.kt        # 封包页
-├── PreviewWindow.kt   # 文本预览/编辑独立窗口
-├── VpkFormat.kt       # VPK 格式核心库（读/写/重建/CRC32/编码检测）
+├── Main.kt            # 程序入口（窗口、自定义图标、系统拖放支持）
+├── App.kt             # Miuix ThemeController + 主界面 + 导航 + 原生对话框
+├── State.kt           # 应用状态（Compose 状态驱动 + 筛选/排序/变更追踪）
+├── SettingsStore.kt   # 本地配置与最近打开历史持久化
+├── Components.kt      # 共用组件（矢量图标块、过滤胶囊、路径配置行、原生弹窗）
+├── ExtractPage.kt     # 解包页（文件浏览、搜索筛选、CRC32校验、增删替换、同步写回）
+├── PackPage.kt        # 封包页（异步扫描、列表预览、编码与过滤选项）
+├── PreviewWindow.kt   # 独立预览/编辑窗口（文本查找/改编码 + 图片缩放预览）
+├── VpkFormat.kt       # VPK 格式核心库（读/写/重建/CRC32/路径及文本编码检测）
 └── TestMain.kt        # 核心库回环测试入口
 ```
 

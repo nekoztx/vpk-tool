@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "vpk.tool"
-version = "5.5.0"
+version = "5.6.0"
 
 repositories {
     mavenCentral()
@@ -36,7 +36,7 @@ compose.desktop {
             // Exe/Msi 需要 WiX 工具链（可选安装）；createDistributable 生成免安装目录不受影响
             targetFormats(TargetFormat.Exe)
             packageName = "VPK合并工具"
-            packageVersion = "5.5.0"
+            packageVersion = "5.6.0"
             description = "Valve VPK 封包 / 解包 / 预览编辑工具（Miuix 风格）"
             vendor = "VPK Tool"
             windows {
